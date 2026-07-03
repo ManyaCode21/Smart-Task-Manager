@@ -1,0 +1,84 @@
+body{
+    background: linear-gradient(to right, #ffd6f6, #d8b4ff);
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.box{
+    width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0px 5px 20px lightgray;
+}
+
+h1{
+    text-align: center;
+    color: #8a2be2;
+    margin-bottom: 25px;
+}
+
+.top{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+input{
+    width: 280px;
+    padding: 12px;
+    border: 2px solid #e5b3ff;
+    border-radius: 20px;
+    outline: none;
+}
+
+button{
+    padding: 12px 15px;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+#addBtn{
+    background: #ff4fa3;
+}
+
+li{
+    background: #faf0ff;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 15px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.doneBtn{
+    background: #9d4edd;
+    margin-right: 5px;
+}
+
+.deleteBtn{
+    background: #ff4fa3;
+}
+
+.completed{
+    text-decoration: line-through;
+    color: gray;
+}
+
+h3{
+    color: #7b2cbf;
+}
+
+#msg{
+    color: crimson;
+    font-weight: bold;
+    text-align: center;
+}

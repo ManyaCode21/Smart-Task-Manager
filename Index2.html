@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <body>
+
+    <div class="box">
+        <h1>Smart Task Manager</h1>
+
+        <div class="top">
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button id="addBtn">Add Task</button>
+</div>
+        <p id="msg"></p>
+
+        <h3>Total Tasks: <span id="count">0</span></h3>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script> let tasks = [];
+
+let taskInput = document.getElementById("taskInput");
+let addBtn = document.getElementById("addBtn");
+let taskList = document.getElementById("taskList");
+let count = document.getElementById("count");
+let msg = document.getElementById("msg");
+
+addBtn.addEventListener("click", addTask);
+
+function addTask()
+{
+    let task = taskInput.value;
+
+    if(task === "")
+    {
+        msg.innerHTML = "Please enter a task";
+        return;
+    }
+
+    msg.innerHTML = "";
+
+    tasks.push(task);
+
+    taskInput.value = "";
+
+    showTasks();
+}
+
+function showTasks()
+{
+    taskList.innerHTML = "";
+
+    if(tasks.length === 0)
+    {
+        msg.innerHTML = "No tasks available";
+    }
+
+    for(let i = 0; i < tasks.length; i++)
+    {
+        let li = document.createElement("li");
+
+        let text = document.createElement("span");
+        text.innerHTML = tasks[i];
+
+        let doneBtn = document.createElement("button");
+        doneBtn.innerHTML = "Done";
+        doneBtn.className = "doneBtn";
+
+        doneBtn.addEventListener("click", function()
+        {
+            text.classList.toggle("completed");
+        });
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.innerHTML = "Delete";
+        deleteBtn.className = "deleteBtn";
+
+        deleteBtn.addEventListener("click", function()
+        {
+            tasks.splice(i, 1);
+            showTasks();
+        });
+
+        let buttons = document.createElement("div");
+
+        buttons.appendChild(doneBtn);
+        buttons.appendChild(deleteBtn);
+
+        li.appendChild(text);
+        li.appendChild(buttons);
+
+        taskList.appendChild(li);
+    }
+
+    count.innerHTML = tasks.length;
+}
+</script>
+
+</body>
+</body>
+</html>
